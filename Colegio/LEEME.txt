@@ -1,0 +1,53 @@
+COLEGIO  — Java con ventana y consola, JDK 17, Maven y SQL Server
+
+1. Descomprime el ZIP y abre SQL Server Management Studio.
+   Si ya estabas usando Gestión, usa tu misma base Colegio y tus datos.
+   Para una instalación nueva ejecuta una vez sql/colegio.sql (F5).
+   El archivo crea las tablas, sus relaciones y los registros de ejemplo.
+   Las validaciones de Gestión se encuentran en escuela/modelo/Gestion.java.
+2. En NetBeans abre la carpeta Colegio (contiene pom.xml).
+   En escuela.modelo > ConexionDB.java coloca tu contraseña local en PASSWORD.
+   El ejemplo utiliza el usuario sa y localhost:1433. Cambia estos valores si
+   usas otro login o puerto. Maven descarga el driver JDBC al compilar.
+3. Ejecuta con F6. La clase principal es escuela.Main.
+
+F6 abre una ventana con siete pestañas.
+En Estudiantes o Maestros, llena el formulario y pulsa Registrar. Para editar,
+selecciona una fila, cambia los datos y pulsa Guardar cambios. Nuevo limpia
+el formulario. El código identifica el registro y se conserva al editar.
+En Gestión utiliza los selectores Área y Tarea. Orden sugerido:
+1. En Familias registra a los encargados, con teléfono y contacto de emergencia.
+   El registro de un estudiante pide el encargado principal y el parentesco.
+   Para alumnos anteriores, completa Vínculos por alumno. Puedes agregar
+   otros familiares y cambiar el principal sin perder los vínculos anteriores.
+2. Registra los maestros. En Organización puedes modificar los nombres de los
+   grados 1 a 12, crear períodos y jornadas y definir secciones, cupos y responsables.
+3. En Docencia registra asignaturas y especialidades. Vincula las especialidades
+   a cada maestro y asigna sus materias a las secciones. En Horarios elige el
+   maestro y su clase (materia y grupo) para crear o editar un turno.
+   Para horarios anteriores se muestra la materia de la ficha como referencia.
+   Selecciona el turno y su clase para completar la sección pendiente.
+4. En Matrículas selecciona el alumno y una sección de un período abierto.
+   Indica Nuevo o Reingreso. Para corregir o cancelar, selecciona la fila,
+   indica el motivo y usa el botón correspondiente. Una cancelación libera el cupo.
+   El grado de la ficha original es de referencia. El grupo de cada inscripción
+   oficial se consulta en el listado de matriculados, por sección y período.
+5. En Consultas elige el reporte, ajusta sus filtros y pulsa Consultar.
+   El historial conserva cada alta, corrección y cancelación con su fecha y grupo.
+   Los registros antiguos no generan matrículas ni contactos ficticios.
+En Asistencia y Notas, elige un estudiante para ver y agregar registros.
+
+Prueba rápida con los datos de ejemplo: en Reporte, elige grado 10, escribe
+Informática y pulsa Ver reporte.
+Verás a Luna Prado con una presencia, cero ausencias y promedio de 85.
+También aparecerá Elena Pino como maestra de Matemáticas.
+
+Menú original de consola (ejecuta escuela.Main con el argumento --consola):
+La opción 1 registra el código, nombre, grado y carrera del estudiante.
+La opción 2 marca presente o ausente por fecha. Enter utiliza la fecha de hoy.
+La opción 3 permite consultar o ingresar una nota final por materia (0–100).
+La opción 4 resume los días registrados y el promedio simple de las notas
+de cada alumno del grupo. Un guion significa que aún no hay notas.
+La opción 5 registra un maestro con su grado, carrera y materia.
+Para primaria escribe Primaria en el campo carrera. En el reporte escribe
+la misma carrera que utilizaste al registrar al grupo.
